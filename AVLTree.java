@@ -24,11 +24,23 @@ public class AVLTree {
     }
 
     Node rightRotate(Node y) {
-        return null; // Placeholder
+        Node x = y.left;
+        Node T2 = x.right;
+        x.right = y;
+        y.left = T2;
+        y.height = max(height(y.left), height(y.right)) + 1;
+        x.height = max(height(x.left), height(x.right)) + 1;
+        return x;
     }
 
     Node leftRotate(Node x) {
-        return null; // Placeholder
+        Node y = x.right;
+        Node T2 = y.left;
+        y.left = x;
+        x.right = T2;
+        x.height = max(height(x.left), height(x.right)) + 1;
+        y.height = max(height(y.left), height(y.right)) + 1;
+        return y;
     }
 
     int getBalance(Node node) {
@@ -37,7 +49,27 @@ public class AVLTree {
     }
 
     Node insert(Node node, String key) {
-        return null; // Placeholder
+        if (node == null) return new Node(key);
+        if (key.compareTo(node.key) < 0) {
+            node.left = insert(node.left, key);
+        } else if (key.compareTo(node.key) > 0) {
+            node.right = insert(node.right, key);
+        } else {
+            return node; // No duplicates
+        }
+        node.height = 1 + max(height(node.left), height(node.right));
+        int balance = getBalance(node);
+        if (balance > 1 && key.compareTo(node.left.key) < 0) return rightRotate(node);
+        if (balance < -1 && key.compareTo(node.right.key) > 0) return leftRotate(node);
+        if (balance > 1 && key.compareTo(node.left.key) > 0) {
+            node.left = leftRotate(node.left);
+            return rightRotate(node);
+        }
+        if (balance < -1 && key.compareTo(node.right.key) < 0) {
+            node.right = rightRotate(node.right);
+            return leftRotate(node);
+        }
+        return node;
     }
 
     public void insert(String key) {
@@ -73,6 +105,12 @@ public class AVLTree {
     }
 
     public boolean search(String key) {
-        return false; // Placeholder
+        Node current = root;
+        while (current != null) {
+            if (key.compareTo(current.key) == 0) return true;
+            else if (key.compareTo(current.key) < 0) current = current.left;
+            else current = current.right;
+        }
+        return false;
     }
 }
