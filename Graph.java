@@ -21,7 +21,7 @@ public class Graph {
     public void removeLocation(String loc) {
         if (locations.search(loc)) {
             // Remove edges first
-            for (String neighbor : adjList.get(loc)) {
+            for (String neighbor : new ArrayList<>(adjList.get(loc))) {
                 adjList.get(neighbor).remove(loc);
             }
             adjList.remove(loc);
@@ -39,7 +39,7 @@ public class Graph {
 
     public void displayConnections() {
         Set<String> visited = new HashSet<>();
-        for (String start : adjList.keySet()) {
+        for (String start : new TreeSet<>(adjList.keySet())) { // Sorted for organic look
             if (!visited.contains(start)) {
                 System.out.println("Component starting from " + start + ":");
                 Queue<String> queue = new LinkedList<>();
@@ -76,6 +76,14 @@ public class Graph {
     }
 
     public void removeRoad(String from, String to) {
-        // Placeholder
+        if (locations.search(from) && locations.search(to)) {
+            if (adjList.get(from).remove(to)) {
+                adjList.get(to).remove(from);
+            } else {
+                System.out.println("Road not found.");
+            }
+        } else {
+            System.out.println("One or both locations not found.");
+        }
     }
 }
