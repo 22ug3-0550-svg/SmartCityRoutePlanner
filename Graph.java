@@ -13,11 +13,22 @@ public class Graph {
         if (!locations.search(loc)) {
             locations.insert(loc);
             adjList.put(loc, new ArrayList<>());
+        } else {
+            System.out.println("Location already exists.");
         }
     }
 
     public void removeLocation(String loc) {
-        // Placeholder for full remove
+        if (locations.search(loc)) {
+            // Remove edges first
+            for (String neighbor : adjList.get(loc)) {
+                adjList.get(neighbor).remove(loc);
+            }
+            adjList.remove(loc);
+            locations.delete(loc);
+        } else {
+            System.out.println("Location not found.");
+        }
     }
 
     public void displayLocations() {
@@ -51,7 +62,7 @@ public class Graph {
         }
     }
 
-    // Placeholders for add/remove road
+    // Placeholders for roads
     public void addRoad(String from, String to) {
         // Placeholder
     }
