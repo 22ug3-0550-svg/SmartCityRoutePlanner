@@ -62,9 +62,17 @@ public class Graph {
         }
     }
 
-    // Placeholders for roads
     public void addRoad(String from, String to) {
-        // Placeholder
+        if (locations.search(from) && locations.search(to) && !from.equals(to)) {
+            if (!adjList.get(from).contains(to)) {
+                adjList.get(from).add(to);
+                adjList.get(to).add(from); // Undirected
+            } else {
+                System.out.println("Road already exists.");
+            }
+        } else {
+            System.out.println("One or both locations not found.");
+        }
     }
 
     public void removeRoad(String from, String to) {
